@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, dataset, or Sunada benzenoid construction in your research, please cite it as below."
+title: "Can You Hear the Shape of a Graphene Molecule? Explicit Infinite Families of Simply-Connected Laplacian-Cospectral Benzenoids via Edge-Bisecting Sunada Transplantation"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: "MIT"
+authors:
+  - family-names: "Liu"
+    given-names: "Lu"
+    email: "rowanfolio@gmail.com"
+repository-code: "https://github.com/rowanfolio-art/graphene-isospectral-drums"
+keywords:
+  - benzenoid hydrocarbons
+  - graphene nanoflakes
+  - Laplacian cospectral graphs
+  - Sunada transplantation
+  - topological polynomials
+  - Weisfeiler-Leman test
