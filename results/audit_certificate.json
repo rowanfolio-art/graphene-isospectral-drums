@@ -1,0 +1,192 @@
+{
+  "timestamp": "2026-12-30 21:13:49",
+  "checks": [
+    {
+      "label": "h6_min_szeged_nohole",
+      "h": 6,
+      "formula": "C24H14",
+      "n": 24,
+      "m": 29,
+      "simply_connected": true,
+      "non_isomorphic_proven": true,
+      "exact_bigint_faddeev_verified": true,
+      "matched": [
+        "szeged_v",
+        "pi_edge",
+        "theta_qoc",
+        "wiener_poly"
+      ],
+      "distinguished_by": [
+        "adj_char",
+        "lap_char",
+        "slap_char",
+        "dist_char",
+        "harary_char",
+        "matching",
+        "vds_p04",
+        "pi_pair",
+        "wl1"
+      ]
+    },
+    {
+      "label": "h9_unique_adj_cospectral_nohole",
+      "h": 9,
+      "formula": "C33H17",
+      "n": 33,
+      "m": 41,
+      "simply_connected": true,
+      "non_isomorphic_proven": true,
+      "exact_bigint_faddeev_verified": true,
+      "matched": [
+        "adj_char"
+      ],
+      "distinguished_by": [
+        "lap_char",
+        "slap_char",
+        "dist_char",
+        "harary_char",
+        "matching",
+        "vds_p04",
+        "szeged_v",
+        "pi_edge",
+        "pi_pair",
+        "theta_qoc",
+        "wiener_poly",
+        "wl1"
+      ]
+    },
+    {
+      "label": "h9_6way_distance_joint_nohole",
+      "h": 9,
+      "formula": "C34H18",
+      "n": 34,
+      "m": 42,
+      "simply_connected": true,
+      "non_isomorphic_proven": true,
+      "exact_bigint_faddeev_verified": true,
+      "matched": [
+        "vds_p04",
+        "szeged_v",
+        "pi_edge",
+        "pi_pair",
+        "theta_qoc",
+        "wiener_poly"
+      ],
+      "distinguished_by": [
+        "adj_char",
+        "lap_char",
+        "slap_char",
+        "dist_char",
+        "harary_char",
+        "matching",
+        "wl1"
+      ]
+    },
+    {
+      "label": "h12_adj_cospectral_n41_nohole",
+      "h": 12,
+      "formula": "C41H19",
+      "n": 41,
+      "m": 52,
+      "simply_connected": true,
+      "non_isomorphic_proven": true,
+      "exact_bigint_faddeev_verified": true,
+      "matched": [
+        "adj_char"
+      ],
+      "distinguished_by": [
+        "lap_char",
+        "slap_char",
+        "dist_char",
+        "harary_char",
+        "vds_p04",
+        "szeged_v",
+        "pi_edge",
+        "pi_pair",
+        "theta_qoc",
+        "wiener_poly",
+        "wl1"
+      ]
+    },
+    {
+      "label": "h55_min_5way_sunada_graphene_drum",
+      "h": 55,
+      "tile_hex": 7,
+      "formula": "C203H95",
+      "n": 203,
+      "m": 257,
+      "bipartite_parts": [
+        102,
+        101
+      ],
+      "simply_connected": true,
+      "non_isomorphic_proven": true,
+      "three_prime_exact_L_Q_verified": true,
+      "fano_transplantation_det_T": -32,
+      "fano_intertwining_exact": true,
+      "max_eigL_diff": 7.105427357601002e-15,
+      "max_eigQ_diff": 9.769962616701378e-15,
+      "max_eigA_diff": 0.02362106839005096,
+      "matched_invariants": [
+        "lap_char",
+        "pi_edge",
+        "slap_char",
+        "szeged_v",
+        "theta_qoc"
+      ],
+      "wl1_distinguishes": true,
+      "physical_observables": {
+        "algebraic_connectivity_A": 0.0020684185999552173,
+        "algebraic_connectivity_B": 0.002068418599954757,
+        "kirchhoff_index_A": 193813.72028593734,
+        "kirchhoff_index_B": 193813.72028596606,
+        "laplacian_energy_A": 301.83297641036046,
+        "laplacian_energy_B": 301.8329764103604,
+        "log10_spanning_trees_A": 41.75629611247825,
+        "log10_spanning_trees_B": 41.75629611247797,
+        "huckel_pi_energy_A": 292.2172025927209,
+        "huckel_pi_energy_B": 292.2348988200973
+      }
+    },
+    {
+      "label": "h55_even_carbon_sunada_graphene_drum",
+      "h": 55,
+      "tile_hex": 7,
+      "formula": "C210H102",
+      "n": 210,
+      "m": 264,
+      "bipartite_parts": [
+        105,
+        105
+      ],
+      "simply_connected": true,
+      "non_isomorphic_proven": true,
+      "three_prime_exact_L_Q_verified": true,
+      "fano_transplantation_det_T": -32,
+      "fano_intertwining_exact": true,
+      "max_eigL_diff": 1.3322676295501878e-14,
+      "max_eigQ_diff": 1.3322676295501878e-14,
+      "max_eigA_diff": 0.021797802600351246,
+      "matched_invariants": [
+        "lap_char",
+        "pi_edge",
+        "slap_char",
+        "theta_qoc"
+      ],
+      "wl1_distinguishes": true,
+      "physical_observables": {
+        "algebraic_connectivity_A": 0.0020779859799323563,
+        "algebraic_connectivity_B": 0.0020779859799264374,
+        "kirchhoff_index_A": 218318.44693275008,
+        "kirchhoff_index_B": 218318.44693306982,
+        "laplacian_energy_A": 311.40717249303395,
+        "laplacian_energy_B": 311.40717249303407,
+        "log10_spanning_trees_A": 41.88932462642462,
+        "log10_spanning_trees_B": 41.88932462642287,
+        "huckel_pi_energy_A": 301.80122465010317,
+        "huckel_pi_energy_B": 301.80122463835744
+      }
+    }
+  ],
+  "total_elapsed_s": 11.08
+}

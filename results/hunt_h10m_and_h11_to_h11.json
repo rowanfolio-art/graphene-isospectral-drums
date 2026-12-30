@@ -1,0 +1,42 @@
+{
+  "h10_matching_nohole": {
+    "total_sc": 30086,
+    "collision_groups": 0,
+    "collision_pairs": 0,
+    "profiles": []
+  },
+  "levels": {
+    "11": {
+      "total_sc": 141229,
+      "time_s": 10.28,
+      "summary": {
+        "adj_char": {
+          "groups": 0,
+          "pairs": 0
+        },
+        "lap_char": {
+          "groups": 0,
+          "pairs": 0
+        },
+        "slap_char": {
+          "groups": 0,
+          "pairs": 0
+        },
+        "dist_char": {
+          "groups": 0,
+          "pairs": 0
+        },
+        "harary_char": {
+          "groups": 0,
+          "pairs": 0
+        },
+        "wl1": {
+          "groups": 0,
+          "pairs": 0
+        }
+      },
+      "total_spectral_or_wl1_pairs": 0,
+      "top_profiles": []
+    }
+  }
+}
