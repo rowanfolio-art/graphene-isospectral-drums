@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal!70!black,
+  citecolor=blue!65!black,
+  urlcolor=teal!75!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}{Remark}
+\newtheorem{openproblem}{Open Problem}
+
+\title{\textbf{Can You Hear the Shape of a Graphene Molecule?}\\[0.35em]
+\large Explicit Infinite Families of Simply-Connected Laplacian-Cospectral Benzenoids via Edge-Bisecting Sunada Transplantation and an Exhaustive Census up to Eleven Hexagons}
+
+\author{
+  \textbf{Lu Liu}\thanks{Independent Researcher. Email: \texttt{rowanfolio@gmail.com}. Complete code, data, and independent exact verification certificates are available at \url{https://github.com/rowanfolio-art/graphene-isospectral-drums}.}
+}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Motivated by recent computational investigations of topological polynomial completeness on benzenoid hydrocarbons---notably J{\"a}ntschi (\emph{Mathematics}, 2026, 14(20), 3777), who tested twenty descriptors up to $h=7$ hexagons (333 isomers) and formulated the Composite Polynomial Completeness Conjecture---we combine an exact large-scale molecular census with an algebraic transplantation theorem drawn from spectral geometry.
+
+First, we extend the exact census by more than two orders of magnitude to all $179{,}701$ simply-connected planar benzenoid hydrocarbons with $1 \le h \le 11$ hexagons (OEIS~\texttt{A018190}), supplemented by $84{,}616$ targeted structures for $12 \le h \le 22$. We expose a methodological pitfall in uncurated polyhex enumeration (\texttt{A000228}): starting at $h=10$, four pairs of distinct single-hole polyhexes yield strictly isomorphic carbon skeleton graphs. Among all $179{,}701$ hole-free benzenoids with $h \le 11$, while the Vertex--Szeged polynomial degenerates at $h=6$ and the vertex distance-sum, pair-PI, and adjacency characteristic polynomials degenerate at $h=9$, five spectral/combinatorial invariants---the Laplacian ($L$), signless Laplacian ($Q$), distance ($D$), Harary ($H$), and matching polynomials---as well as the 1-dimensional Weisfeiler--Leman test (\texttt{1-WL}, the expressive ceiling of standard message-passing graph neural networks) exhibit \emph{zero collisions}.
+
+Second, despite this complete empirical absence of Laplacian collisions across over $264{,}000$ molecules, we prove an \emph{edge-bisecting Sunada transplantation theorem} on the hexagonal lattice. By reflecting congruent asymmetric benzenoid base tiles across three $60^\circ$ bond-bisecting mirror axes along dual $\mathrm{GL}(3,\mathbb{F}_2)$ Fano trees, parallel cross-mirror carbon--carbon bonds automatically close into bridging hexagons without vertex sharing. This yields explicit infinite families of non-isomorphic, simply-connected planar benzenoid hydrocarbons (graphene nanoflakes) sharing identical Laplacian and signless Laplacian characteristic polynomials via the exact integer intertwining identity $(T \otimes I_{m_K}) L(G_1) = L(G_2)(T \otimes I_{m_K})$ with $\det(T) = -32$. Minimizing the base tile yields explicit $h=55$ records: $\mathrm{C}_{203}\mathrm{H}_{95}$ ($203$ carbons, $257$ bonds), which simultaneously defeats five descriptors ($L$, $Q$, Vertex--Szeged, Edge-PI, and Diudea $\Theta$), and the balanced closed-shell Kekul{\'e}an pair $\mathrm{C}_{210}\mathrm{H}_{102}$, which additionally shares the exact Kekul{\'e} structure count $K = 31^7 = 27{,}512{,}614{,}111$. All results are certified by an independent zero-floating-point verification suite.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Benzenoid hydrocarbons; Graphene nanoflakes; Laplacian cospectral graphs; Sunada transplantation; Topological polynomials; Weisfeiler--Leman isomorphism test.
+
+\section{Introduction}
+In 1966, Mark Kac posed the celebrated question, \emph{``Can one hear the shape of a drum?''}~\cite{kac1966drum}, asking whether the spectrum of the Laplacian uniquely determines a planar domain up to isometry. Toshikazu Sunada~\cite{sunada1985riemannian} introduced a finite-group covering framework for constructing isospectral manifolds, which Gordon, Webb, and Wolpert~\cite{gordon1992one} and Buser, Conway, Doyle, and Semmler~\cite{buser1994some} adapted via planar reflection tilings and explicit transplantation matrices to settle Kac's question in the negative. Discrete billiard and lattice analogues of transplantation were further analyzed by Okada and Shudo~\cite{okada2001equivalence}.
+
+In parallel, mathematical chemistry and chemoinformatics have asked an analogous question for polycyclic aromatic hydrocarbons (PAHs) and finite graphene fragments, modeled as \emph{benzenoid graphs} (simply-connected subgraphs of the hexagonal lattice whose interior faces are regular hexagons)~\cite{cyvin1988kekule}: \emph{which graph polynomials or message-passing molecular representations uniquely identify every benzenoid isomer?} While adjacency-cospectral (H{\"u}ckel-isospectral) benzenoid pairs were famously constructed by Babi{\'c} and Gutman~\cite{babic1992isospectral,babic1993odd}---with the unique smallest odd-vertex example occurring at $h=9$ hexagons and $n=33$ vertices---much less has been established for the combinatorial Laplacian $L = D - A$ (governing harmonic phonon normal modes, spanning-tree counts, and Kirchhoff resistance distance), the signless Laplacian $Q = D + A$, the distance matrix $D$, the Harary matrix $H$, and modern graph neural network (GNN) representations bounded by the 1-dimensional Weisfeiler--Leman (\texttt{1-WL}) color refinement test~\cite{xu2019how}.
+
+Very recently, J{\"a}ntschi~\cite{jantschi2026discrimination} evaluated twenty topological polynomials across all $333$ free planar polyhexes with $h=7$ hexagons (OEIS~\texttt{A000228}~\cite{oeisA000228}), observing zero degeneracy for nine descriptors and proposing the \emph{Composite Polynomial Completeness Conjecture} (Conjecture~1 of~\cite{jantschi2026discrimination}), asserting that their joint tuple is injective on arbitrary benzenoids.
+
+This work contributes three tightly coupled results that bridge this chemical graph theory problem, classical spectral geometry, and molecular machine learning:
+\begin{enumerate}
+  \item \textbf{Exhaustive exact census ($h \le 11$, $179{,}701$ molecules) and hole-isomorphism warning:} We push exact enumeration and exact algebraic spectral collision checking from $h=7$ ($333$ polyhexes) to $h=11$ ($179{,}701$ simply-connected benzenoids, OEIS~\texttt{A018190}~\cite{oeisA018190}), plus $84{,}616$ targeted $h \in [12,22]$ benzenoids. We show that including single-hole polyhexes (\texttt{A000228}) introduces spurious ``13-invariant collisions'' at $h=10$ that are actually isomorphic carbon graphs. On genuine hole-free benzenoids up to $h=11$, $L$, $Q$, $D$, $H$, the matching polynomial, and \texttt{1-WL} all achieve \emph{zero collisions}.
+  \item \textbf{Edge-bisecting Sunada transplantation on the hexagonal lattice (Theorem~\ref{thm:sunada}):} We show why naive vertex-gluing of hexagonal tiles breaks Laplacian transplantation, and resolve it by placing three $60^\circ$ mirror lines perpendicularly bisecting carbon--carbon bonds. Reflecting any admissible asymmetric benzenoid tile along dual $\mathrm{GL}(3,\mathbb{F}_2)$ Fano trees automatically fuses parallel cross-mirror bonds into intact bridging benzene rings, yielding infinite families of non-isomorphic, simply-connected planar benzenoids sharing identical $L$ and $Q$ spectra with an explicit invertible integer transplantation matrix $T$ ($\det T = -32$).
+  \item \textbf{Minimal $h=55$ five-fold collision and closed-shell Kekul{\'e}an graphene drums:} Exhaustive minimization inside the $L=7$ fundamental triangle produces $55$-hexagon simply-connected pairs: $\mathrm{C}_{203}\mathrm{H}_{95}$, which simultaneously defeats $L$, $Q$, Vertex--Szeged, Edge-PI, and Diudea $\Theta$, and $\mathrm{C}_{210}\mathrm{H}_{102}$, a balanced bipartite ($105{:}105$) Kekul{\'e}an pair sharing the exact Kekul{\'e} structure count $K = 31^7 = 27{,}512{,}614{,}111$. Strikingly, both adjacency spectra and \texttt{1-WL} (standard GNNs) still distinguish all constructed Sunada drums, leaving J{\"a}ntschi's full 9-polynomial conjecture and \texttt{1-WL} completeness on hole-free benzenoids sharply framed as open problems.
+\end{enumerate}
+
+\section{Definitions, Exact Census ($h \le 11$), and the Hole-Isomorphism Pitfall}
+
+\subsection{Exact Integer Representation and Invariants}
+A free planar \emph{polyhex} of size $h$ is a connected set of $h$ unit hexagons on the planar hexagonal grid, considered up to the $12$-element dihedral group $D_6$ and translation (OEIS~\texttt{A000228}~\cite{oeisA000228}). A \emph{simply-connected benzenoid} (hole-free benzenoid hydrocarbon, OEIS~\texttt{A018190}~\cite{oeisA018190}) is a polyhex whose complement in the hexagonal grid is connected. Labeling hexagon centers by axial coordinates $(q,r) \in \mathbb{Z}^2$, each hexagon center maps without floating-point error to $(c_x, c_y) = (q - r,\; q + 2r)$ in the $60^\circ$ oblique carbon lattice, with its six carbon vertices at $(c_x, c_y) + \Delta_j$ for $\Delta_j \in \{(1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)\}$. Every resulting molecular graph $G = (V, E)$ is planar, bipartite, and satisfies $2 \le \deg(v) \le 3$ for all $v \in V$.
+
+For each molecular graph $G$ with $n = |V|$ vertices, $m = |E|$ edges, adjacency matrix $A$, degree matrix $D_{\deg}$, shortest-path distance matrix $\mathrm{Dist}$ with entries $d(u,v)$, and Harary matrix $H_{uv} = 1/d(u,v)$ ($u \neq v$, $H_{uu} = 0$), we compute:
+\begin{itemize}
+  \item \textbf{Five characteristic polynomials:} $\phi_A(x)=\det(xI-A)$, $\phi_L(x)=\det(xI-(D_{\deg}-A))$, $\phi_Q(x)=\det(xI-(D_{\deg}+A))$, $\phi_D(x)=\det(xI-\mathrm{Dist})$, and $\phi_H(x)=\det(xI-H)$.
+  \item \textbf{Matching polynomial:} $\mu(G,x)=\sum_{k \ge 0} (-1)^k m(G,k)\, x^{n-2k}$, computed exactly in arbitrary-precision integers via frontier dynamic programming along the narrowest hexagonal scanline.
+  \item \textbf{Six distance/cut polynomials:} Vertex distance-sum $P_{\mathrm{VDS}}(G,x)=\sum_{u \in V} x^{\sum_v d(u,v)}$; Vertex--Szeged $Sz_v(G,x)=\sum_{e=uv \in E} x^{n_u(e) n_v(e)}$; Edge Padmakar--Ivan $\mathrm{PI}_e(G,x)=\sum_{e=uv \in E} x^{m_u(e)+m_v(e)}$; All-pair vertex PI $\mathrm{PI}_{\mathrm{pair}}(G,x)=\sum_{u<v} x^{|\{w: d(u,w)\neq d(v,w)\}|}$; Diudea Theta $\Theta(G,x)=\sum_i |C_i| x^{|C_i|}$ over Djokovic--Winkler $\Theta$-classes $C_i$; and the Wiener/Hosoya polynomial $W(G,x)=\sum_{u<v} x^{d(u,v)}$.
+  \item \textbf{1-WL color refinement:} Iterative neighbor-multiset hashing to convergence, matching the theoretical upper bound of standard message-passing GNNs (MPNN, GCN, GIN)~\cite{xu2019how}.
+\end{itemize}
+
+To eliminate both false negatives and floating-point false positives, candidate spectral buckets are formed via wide-tolerance symmetric eigendecomposition ($10^{-5}$ rounding) and then confirmed via exact $O(n^3)$ upper-Hessenberg characteristic polynomial reduction modulo two distinct large primes ($10^9+7$ and $10^9+9$), with final key witnesses re-audited in pure arbitrary-precision integers via Faddeev--LeVerrier.
+
+\subsection{The Hole-Isomorphism Pitfall in \texttt{A000228}}
+Enumerating all free polyhexes up to $h=10$ reproduces \texttt{A000228} ($1,1,3,7,22,82,333,1448,6572,30490$) and \texttt{A018190} ($1,1,3,7,22,81,331,1435,6505,30086$) exactly. At $h=10$, scanning \texttt{A000228} initially flags \emph{four pairs} of distinct polyhexes that agree simultaneously on all thirteen invariants---including all five matrix spectra, the matching polynomial, and \texttt{1-WL}. However, exact graph isomorphism backtracking proves all four pairs have \emph{strictly isomorphic carbon skeleton graphs}. The geometric mechanism is elementary: a $1$-hexagon internal hole (coronoid cavity of size $1$) already contains all six boundary edges in the carbon skeleton, so relocating a single-hexagon hole inside the same $11$-hexagon hull yields distinct $10$-cell polyhexes with identical molecular graphs. Future polyhex descriptor benchmarks must therefore restrict to hole-free benzenoids (\texttt{A018190}) or apply explicit carbon-graph isomorphism deduplication.
+
+\subsection{Exact Degeneracy Map for $h = 4 \dots 11$ ($179{,}701$ Benzenoids)}
+Table~\ref{tab:census} presents the complete collision map across all simply-connected benzenoids up to $h=11$ (a $540\times$ expansion over $h=7$).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact non-isomorphic collision pair counts among all simply-connected planar benzenoids (OEIS~\texttt{A018190}) for $4 \le h \le 11$ ($179{,}696$ isomers; $179{,}701$ including $h \le 3$). Every spectral collision is verified by exact modular Hessenberg polynomials (zero floating-point false positives). Dashes (---) indicate distance-partition polynomials already degenerated at $h \le 9$ and omitted at $h=11$.}
+\label{tab:census}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\toprule
+$h$ & \texttt{A018190} & $\phi_A$ & $\phi_L$ & $\phi_Q$ & $\phi_D$ & $\phi_H$ & $\mu$ & \texttt{1-WL} & $P_{\mathrm{VDS}}$ & $\mathrm{PI}_{\mathrm{pair}}$ & $Sz_v$ \\
+\midrule
+4  & 7        & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0  & 0 & 0     \\
+5  & 22       & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0  & 0 & 0     \\
+6  & 81       & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0  & 0 & 1     \\
+7  & 331      & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0  & 0 & 16    \\
+8  & 1{,}435  & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0  & 0 & 95    \\
+9  & 6{,}505  & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 3  & 1 & 608   \\
+10 & 30{,}086 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 30 & 4 & 3{,}541 \\
+11 & 141{,}229& 0 & 0 & 0 & 0 & 0 & 0 & 0 & ---&---& ---   \\
+\midrule
+\textbf{Total} & \textbf{179{,}696} & \textbf{1} & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Key empirical findings from Table~\ref{tab:census} and Figure~\ref{fig:h9}:
+\begin{itemize}
+  \item $Sz_v$ first degenerates at $h=6$ ($\mathrm{C}_{24}\mathrm{H}_{14}$, 1 pair; also sharing $\mathrm{PI}_e$, $\Theta$, $W$).
+  \item $P_{\mathrm{VDS}}$ (3 pairs), $\mathrm{PI}_{\mathrm{pair}}$ (1 pair), and $\phi_A$ (1 pair, recovering Babi{\'c}'s unique $\mathrm{C}_{33}\mathrm{H}_{17}$ odd-vertex pair~\cite{babic1993odd}) all first degenerate at $h=9$. Notably, the unique $\mathrm{PI}_{\mathrm{pair}}$ collision pair at $h=9$ ($\mathrm{C}_{34}\mathrm{H}_{18}$, Fig.~\ref{fig:h9}a) simultaneously collides on all six distance/cut polynomials ($P_{\mathrm{VDS}}$, $\mathrm{PI}_{\mathrm{pair}}$, $\mathrm{PI}_e$, $Sz_v$, $\Theta$, $W$).
+  \item Across all $179{,}701$ hole-free benzenoids with $h \le 11$---and across an additional $84{,}616$ targeted benzenoids with $12 \le h \le 22$ (including all $81{,}121$ catacondensed $h=12$ benzenoids, where $3$ new $\phi_A$-cospectral pairs with $n \in \{41, 43\}$ were found)---we observe \emph{zero collisions} for $\phi_L$, $\phi_Q$, $\phi_D$, $\phi_H$, $\mu$, and \texttt{1-WL}.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig3_h9_minimal_collisions.pdf}
+  \caption{Smallest non-isomorphic hole-free collision witnesses at $h=9$: (a1--a2) the unique $6$-way distance/cut polynomial collision pair $\mathrm{C}_{34}\mathrm{H}_{18}$; (b1--b2) the unique adjacency-cospectral pair $\mathrm{C}_{33}\mathrm{H}_{17}$ (matching Babi{\'c}~\cite{babic1993odd}), distinguished by $L$, $Q$, $D$, $H$, $\mu$, and \texttt{1-WL}.}
+  \label{fig:h9}
+\end{figure}
+
+\section{Edge-Bisecting Sunada Transplantation on the Hexagonal Lattice}
+
+The complete absence of Laplacian collisions across $264{,}317$ enumerated benzenoids makes brute-force discovery infeasible. Instead, we transport Sunada's group-theoretic transplantation method~\cite{sunada1985riemannian,gordon1992one,buser1994some} onto the hexagonal carbon lattice.
+
+\subsection{Why Vertex-Gluing Fails and How Bond-Bisecting Mirrors Succeed}
+If seven congruent benzenoid tiles are reflected across mirror lines passing through shared hexagon edges (merging boundary carbon vertices), the merged vertices alter local degrees unequally between glued interfaces and free outer boundaries, destroying the tensor-product block structure required for exact discrete transplantation.
+
+To preserve a pure tensor-product Laplacian without self-loops or weighted edges, we instead choose three $60^\circ$ mirror axes in axial coordinates $(q,r)$ that \emph{perpendicularly bisect carbon--carbon bonds} (passing through alternate rows of hexagon centers):
+\begin{equation}
+  R_0(q,r) = (-q,\; q+r), \qquad
+  R_1(q,r) = (q+r,\; -r), \qquad
+  R_2(q,r) = (L-r,\; L-q),
+  \label{eq:mirrors}
+\end{equation}
+for an integer scale parameter $L \ge 5$, bounding the open fundamental triangle $\Delta_L = \{(q,r) \in \mathbb{Z}^2 : q > 0,\; r > 0,\; q + r < L\}$. In the $60^\circ$ oblique carbon coordinate system $(x,y)$, these reflections act as exact involutions on the carbon grid:
+\begin{equation}
+  \tilde{R}_0(x,y) = (-x-y,\; y), \qquad
+  \tilde{R}_1(x,y) = (y,\; x), \qquad
+  \tilde{R}_2(x,y) = (x,\; 3L - x - y).
+\end{equation}
+Crucially, if a base tile $K \subset \Delta_L$ contains at least two consecutive hexagons adjacent to mirror $R_c$, then reflecting $K$ across $R_c$ produces a disjoint copy $R_c(K)$ sharing \emph{zero carbon vertices} with $K$, joined to $K$ exclusively by parallel unit-length carbon--carbon bonds that automatically close into intact bridging benzene rings along the mirror axis. When an $R_c$-boundary of a tile remains an exterior boundary (unmatched), no dangling bonds or self-loops appear: the exterior carbons simply remain standard degree-2 CH sites.
+
+\subsection{Main Theorem}
+Let $V_7 = \mathbb{F}_2^3 \setminus \{0\}$ denote the $7$ points of the Fano plane, and let $T \in \{0,1\}^{7 \times 7}$ be the Fano point--hyperplane incidence matrix $T_{w,v} = \mathbf{1}[w^\top v \equiv 1 \pmod 2]$. Because $T^\top T = 2I_7 + 2J_7$ has eigenvalues $16$ (multiplicity $1$) and $2$ (multiplicity $6$), $T$ is invertible with $|\det(T)| = 32$ (in our canonical vector ordering, $\det(T) = -32$).
+
+Choose three transvections (involutions) $A_0, A_1, A_2 \in \mathrm{GL}(3,\mathbb{F}_2)$ whose permutation matrices $M_c^{(1)}$ on column vectors $V_7$ and $M_c^{(2)}$ on dual row vectors (via $A_c^\top$) induce two $3$-edge-colored spanning trees $\mathcal{T}_1, \mathcal{T}_2$ on $7$ vertices (each color contributes two transpositions and three fixed points; exhaustive enumeration finds $392$ such dual tree pairs in $\mathrm{GL}(3,\mathbb{F}_2)$). Since $(w^\top A_c)v = w^\top(A_c v)$, the incidence matrix intertwines all three involutions:
+\begin{equation}
+  T M_c^{(1)} = M_c^{(2)} T \qquad (c \in \{0, 1, 2\}).
+  \label{eq:fano_intertwine}
+\end{equation}
+
+\begin{theorem}[Edge-Bisecting Sunada Transplantation for Planar Benzenoids]
+\label{thm:sunada}
+Let $K \subset \Delta_L$ be a connected benzenoid base tile with $m_K$ carbon vertices, and let $\mathcal{T}_1, \mathcal{T}_2$ be a dual $\mathrm{GL}(3,\mathbb{F}_2)$ Fano tree pair. Suppose that expanding $K$ along $\mathcal{T}_1$ and $\mathcal{T}_2$ via the bond-bisecting reflections~\eqref{eq:mirrors} yields two planar embeddings $G_1(K), G_2(K)$ satisfying:
+\begin{enumerate}
+  \item[(i)] The $7$ tile images in each embedding are pairwise vertex-disjoint and have no carbon--carbon bonds between non-tree-adjacent tiles;
+  \item[(ii)] Every tree-adjacent pair of tiles is linked solely by parallel cross-mirror carbon--carbon bonds whose endpoints lie on $\ge 2$ consecutive boundary hexagons, closing completely into bridging benzene rings (no non-hexagonal bridges);
+  \item[(iii)] Both resulting polyhexes are simply connected and non-isomorphic ($G_1(K) \not\cong G_2(K)$).
+\end{enumerate}
+Then $G_1(K)$ and $G_2(K)$ are non-isomorphic, simply-connected planar benzenoid hydrocarbons whose combinatorial Laplacian matrices satisfy the exact similarity identity
+\begin{equation}
+  (T \otimes I_{m_K})\, L\big(G_1(K)\big) = L\big(G_2(K)\big)\, (T \otimes I_{m_K}),
+  \label{eq:main_identity}
+\end{equation}
+where vertices are ordered consistently by tile index $t \in \{0,\dots,6\}$ and reflection-aligned local index $p \in \{0,\dots,m_K-1\}$. Consequently, $\phi_L(G_1(K), x) \equiv \phi_L(G_2(K), x)$.
+\end{theorem}
+
+\begin{proof}
+Because every tile copy $t$ is obtained from $K$ by a finite sequence of reflections $W_t \in \langle R_0, R_1, R_2 \rangle$, the reflection-aligned vertex numbering identifies each local carbon $p \in \{0,\dots,m_K-1\}$ across all $7$ copies, so the intra-tile Laplacian block is identically $I_7 \otimes L(K)$. By condition~(i), cross-tile edges exist exclusively along tree edges $(u,v)$ of color $c \in \{0,1,2\}$. When tiles $u$ and $v$ are adjacent by reflection $R_c$, each bond-bisecting interface vertex $p$ in the boundary set $B_c \subseteq \{0,\dots,m_K-1\}$ of tile $u$ is linked by a single unit-weight edge to its mirror image—namely, the \emph{same} reflection-aligned index $p$—in tile $v$.
+
+Let $E_c = \mathrm{diag}(\mathbf{1}_{p \in B_c}) \in \{0,1\}^{m_K \times m_K}$. Each cross-tile bond between $(u,p)$ and $(v,p)$ contributes $+1$ to diagonal entries $(u,p)$ and $(v,p)$ and $-1$ to off-diagonal entries $((u,p),(v,p))$ and $((v,p),(u,p))$, while unmatched (exterior) $c$-boundaries of fixed-point tiles contribute $0$. Because $M_c^{(i)}$ has $+1$ on fixed-point diagonal entries and swaps tree-adjacent pairs $(u,v)$, the matrix $I_7 - M_c^{(i)}$ vanishes on fixed points and equals the unweighted graph Laplacian of the color-$c$ matching. Therefore, for $i \in \{1,2\}$,
+\begin{equation}
+  L\big(G_i(K)\big) = I_7 \otimes L(K) + \sum_{c=0}^{2} \big(I_7 - M_c^{(i)}\big) \otimes E_c.
+\end{equation}
+Subtracting~\eqref{eq:fano_intertwine} from $T I_7 = I_7 T$ yields $T(I_7 - M_c^{(1)}) = (I_7 - M_c^{(2)})T$ for all $c \in \{0,1,2\}$. Multiplying $L(G_1(K))$ on the left by $T \otimes I_{m_K}$ gives
+\begin{align*}
+  (T \otimes I_{m_K})\, L\big(G_1(K)\big)
+  &= T \otimes L(K) + \sum_{c=0}^{2} T(I_7 - M_c^{(1)}) \otimes E_c \\
+  &= T \otimes L(K) + \sum_{c=0}^{2} (I_7 - M_c^{(2)})T \otimes E_c
+   = L\big(G_2(K)\big)\, (T \otimes I_{m_K}).
+\end{align*}
+Since $\det(T \otimes I_{m_K}) = (\det T)^{m_K} = (-32)^{m_K} \neq 0$, $L(G_1(K))$ and $L(G_2(K))$ are strictly similar over $\mathbb{Q}$ and share identical Laplacian characteristic polynomials.
+\end{proof}
+
+\begin{corollary}
+\label{cor:invariants}
+Under the hypotheses of Theorem~\ref{thm:sunada}, $G_1(K)$ and $G_2(K)$ automatically share:
+\begin{enumerate}
+  \item[(a)] Identical \textbf{signless Laplacian characteristic polynomials} $\phi_Q(G_1,x) \equiv \phi_Q(G_2,x)$, since every benzenoid graph is bipartite ($S L S = Q$ for $S = \mathrm{diag}(\pm 1)$);
+  \item[(b)] Identical algebraic connectivity $\lambda_2$, Laplacian energy $LE(G)$, Kirchhoff resistance-distance index $Kf(G) = n \sum_{j=2}^{n} \lambda_j^{-1}$, and exact spanning-tree count $\tau(G) = n^{-1}\prod_{j=2}^n \lambda_j$;
+  \item[(c)] Identical Diudea $\Theta$ and Edge-PI polynomials whenever the bridge rings have uniform strip lengths across the three colors, and---for balanced even-carbon base tiles where cross-mirror bridges are single-bond pairs separating tiles of odd-free matching parity---identical Kekul{\'e} structure counts $K(G_1) = K(G_2) = K(K)^7$.
+\end{enumerate}
+\end{corollary}
+
+Since arbitrary finite asymmetries can be appended inside the interior of $K$ for arbitrarily large $L$, Theorem~\ref{thm:sunada} immediately generates \emph{infinitely many} distinct pairs of simply-connected Laplacian- and signless-Laplacian-cospectral planar benzenoid hydrocarbons.
+
+\section{Minimal Explicit Graphene Drums ($h=55$)}
+
+To find the smallest explicit realizations of Theorem~\ref{thm:sunada}, we exhaustively searched all $178$ connected subsets $K$ of the $12$-hexagon corner-free core of $\Delta_7$ containing at least two adjacent hexagons along each mirror ($b_0, b_1, b_2$). No admissible asymmetric solution exists at $L=6$ because requiring two consecutive hexagons per mirror leaves only $D_3$-symmetric boundary configurations. At $L=7$, however, $7$-hexagon asymmetric tiles immediately succeed, shrinking our initial full-core $h=87$ ($n=245$) constructions down to **$h=55$ hexagons** ($7 \times 7$ tile hexagons plus $6$ single-ring mirror bridges).
+
+\subsection{Minimal Five-Fold Polynomial Collision Pair ($\mathrm{C}_{203}\mathrm{H}_{95}$, $h=55$)}
+Take the $7$-hexagon base tile $K_1 \subset \Delta_7$ ($m_{K_1} = 29$ carbons):
+\[
+  K_1 = \{(1,2),\,(1,3),\,(2,1),\,(2,3),\,(2,4),\,(3,1),\,(3,3)\},
+\]
+expanded along the dual Fano trees
+\begin{align*}
+  \mathcal{T}_1 &= \{(0,3,0),\,(2,5,0),\,(1,3,1),\,(2,4,1),\,(3,4,2),\,(5,6,2)\},\\
+  \mathcal{T}_2 &= \{(0,3,0),\,(2,5,0),\,(1,3,1),\,(2,4,1),\,(0,4,2),\,(2,6,2)\},
+\end{align*}
+where $(u,v,c)$ denotes an edge of reflection color $c \in \{0,1,2\}$. As depicted in Figure~\ref{fig:drum1}, this produces two visually distinct, non-isomorphic, simply-connected benzenoids $\mathrm{C}_{203}\mathrm{H}_{95}$ ($h=55$, $n=203$, $m=257$, bipartite partition $102{:}101$). Remarkably, in addition to $\phi_L$ and $\phi_Q$, this pair \emph{simultaneously collides} on three cut/distance polynomials: $Sz_v$, $\mathrm{PI}_e$, and $\Theta$ (five topological polynomials in total).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_sunada_h55_drums.pdf}
+  \caption{Minimal five-fold collision Sunada graphene drums ($\mathrm{C}_{203}\mathrm{H}_{95}$, $h=55$, $n=203$, $m=257$). The $7$ colored blocks show congruent $7$-hexagon tiles $K_1$; the $6$ pale-gold rings are mirror-fused bridge hexagons. Despite plainly distinct shapes, both molecules satisfy $(T \otimes I_{29})L(A) = L(B)(T \otimes I_{29})$ with $\det(T) = -32$ and share identical $\phi_L$, $\phi_Q$, $Sz_v$, $\mathrm{PI}_e$, and $\Theta$ polynomials.}
+  \label{fig:drum1}
+\end{figure}
+
+\subsection{Balanced Closed-Shell Kekul{\'e}an Graphene Drums ($\mathrm{C}_{210}\mathrm{H}_{102}$, $h=55$)}
+Selecting the $7$-hexagon tile $K_2 = \{(1,2),(1,3),(2,1),(2,3),(3,1),(3,3),(4,2)\}$ ($m_{K_2}=30$ carbons) with dual trees $\mathcal{T}'_1 = \{(0,3,0),(2,5,0),(1,3,1),(2,4,1),(1,2,2),(5,6,2)\}$ and $\mathcal{T}'_2 = \{(0,3,0),(2,5,0),(1,3,1),(2,4,1),(0,2,2),(4,6,2)\}$ produces a balanced bipartite ($105{:}105$) closed-shell pair $\mathrm{C}_{210}\mathrm{H}_{102}$ ($h=55$, $n=210$, $m=264$; Figure~\ref{fig:drum2}). By exact Bareiss integer determinant evaluation of the biadjacency matrix (Dewar--Longuet-Higgins / Kasteleyn theorem~\cite{cyvin1988kekule}), both isomers are strongly Kekul{\'e}an and share the \emph{exact} Kekul{\'e} structure count
+\[
+  K(A) = K(B) = 31^7 = 27{,}512{,}614{,}111.
+\]
+(Similarly, our $h=57$ even-carbon drums $\mathrm{C}_{210}\mathrm{H}_{98}$ satisfy $K(A) = K(B) = 30^7 = 21{,}870{,}000{,}000$.) Table~\ref{tab:drums} summarizes the independently audited spectral and physical observables.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_even_closed_shell_h55.pdf}
+  \caption{Balanced closed-shell Kekul{\'e}an Sunada graphene drums ($\mathrm{C}_{210}\mathrm{H}_{102}$, $h=55$, $105{:}105$ bipartition). Both molecules share identical $\phi_L$, $\phi_Q$, $\mathrm{PI}_e$, $\Theta$ polynomials and the exact Kekul{\'e} structure count $K = 31^7 = 27{,}512{,}614{,}111$.}
+  \label{fig:drum2}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Independently audited algebraic certificates and physical observables for the minimal $h=55$ Sunada benzenoid drums (generated by \texttt{verify/run\_full\_audit.py}).}
+\label{tab:drums}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Property / Independent Audit Check & Pair 1 ($\mathrm{C}_{203}\mathrm{H}_{95}$, $h=55$) & Pair 2 ($\mathrm{C}_{210}\mathrm{H}_{102}$, $h=55$) \\
+\midrule
+Simply connected \& Non-isomorphic & Certified (\texttt{ISO=False}) & Certified (\texttt{ISO=False}) \\
+Bipartite partition ($|L|{:} |R|$) & $102{:}101$ (odd radical) & $105{:}105$ (closed-shell) \\
+Exact Kekul{\'e} count $K(A) = K(B)$ & $0$ & $31^7 = 27{,}512{,}614{,}111$ \\
+Fano intertwining $(T \otimes I)L_A = L_B(T \otimes I)$ & Exact ($\det T = -32$) & Exact ($\det T = -32$) \\
+3-prime exact Hessenberg check ($\phi_L, \phi_Q$) & All $204$ coeffs identical & All $211$ coeffs identical \\
+Algebraic connectivity $\lambda_2$ & $0.0020684186$ & $0.0020779860$ \\
+Kirchhoff index $Kf(G)$ & $193{,}813.720286$ & $218{,}318.446933$ \\
+Laplacian energy $LE(G)$ & $301.832976$ & $311.407172$ \\
+Spanning trees $\log_{10} \tau(G)$ & $41.756296$ & $41.889325$ \\
+Simultaneously colliding polynomials & $\phi_L, \phi_Q, Sz_v, \mathrm{PI}_e, \Theta$ ($5$) & $\phi_L, \phi_Q, \mathrm{PI}_e, \Theta$ ($4$) \\
+H{\"u}ckel $\pi$-energy $E_\pi(A)$ vs.\ $E_\pi(B)$ & $292.2172$ vs.\ $292.2349$ & $301.80122465$ vs.\ $301.80122464$ \\
+Distinguished by $\phi_A, \phi_D, \phi_H$ and \texttt{1-WL}? & Yes (all four distinguish) & Yes (all four distinguish) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Implications for J{\"a}ntschi's Conjecture and Molecular GNNs}
+
+Our results sharply delineate both the fragility of individual spectral/cut descriptors and the surprising resilience of composite descriptors and message-passing GNNs on planar benzenoids:
+\begin{itemize}
+  \item \textbf{Status of J{\"a}ntschi's Conjecture 1~\cite{jantschi2026discrimination}:} Theorem~\ref{thm:sunada} proves that neither $\phi_L$, $\phi_Q$, $Sz_v$, $\mathrm{PI}_e$, $\Theta$, nor their $5$-tuple is complete on simply-connected benzenoids. Nevertheless, $\phi_A$, $\phi_D$, and $\phi_H$ distinguish every constructed Sunada drum (for Pair~1, $\max_i |\lambda_i(A_1) - \lambda_i(A_2)| \approx 0.0236$), so the full $9$-polynomial composite conjecture of~\cite{jantschi2026discrimination} remains open.
+  \item \textbf{Surprising completeness of \texttt{1-WL} on hole-free benzenoids:} Standard message-passing GNNs are famously blind to many regular or cospectral graphs~\cite{xu2019how}. Yet across all $179{,}701$ hole-free benzenoids with $h \le 11$, $84{,}616$ larger benzenoids ($12 \le h \le 22$), and all $h \in \{55, 57, 87\}$ Sunada drums, \texttt{1-WL} suffered \emph{zero collisions}. Geometrically, because benzenoid graphs are partial cubes with bounded outer-boundary degree motifs ($2$ vs.\ $3$), color refinement propagates asymmetric boundary signatures globally. This motivates a clean cross-disciplinary open problem:
+\end{itemize}
+
+\begin{openproblem}
+Does there exist a pair of non-isomorphic, simply-connected planar benzenoid graphs (OEIS~\texttt{A018190}) that are indistinguishable by the $1$-dimensional Weisfeiler--Leman (\texttt{1-WL}) color refinement test?
+\end{openproblem}
+
+\section{Independent Verification, Limitations, and Priority Scope}
+All claims in this paper are backed by an independent verification script (\texttt{verify/run\_full\_audit.py}) that imports no code from the primary search engine. It independently reconstructs each carbon graph from hexagon coordinates, proves $G_A \not\cong G_B$ via exact distance-refined backtracking, validates small-molecule characteristic polynomials ($h \le 12$) via arbitrary-precision integer Faddeev--LeVerrier (asserting exact divisibility at every trace step), validates large-drum $\phi_L$ and $\phi_Q$ via exact Hessenberg reduction modulo three primes ($10^9+7$, $10^9+9$, $998244353$), and confirms the integer intertwining identity~\eqref{eq:main_identity} directly.
+
+\paragraph{Limitations and Priority Statement.}
+Our $h=55$ drums are minimal within the $7$-tile $\mathrm{GL}(3,\mathbb{F}_2)$ edge-bisecting family at $L=7$, not proven globally minimal across all benzenoid graphs; smaller non-Sunada Laplacian-cospectral benzenoids could in principle exist for $12 \le h \le 54$. While Sunada transplantation~\cite{sunada1985riemannian}, planar isospectral drums~\cite{gordon1992one,buser1994some}, and discrete transplantation~\cite{okada2001equivalence} are established foundations, our targeted literature search across arXiv, OpenAlex, and mathematical chemistry journals did not locate an explicit prior edge-bisecting benzenoid construction or an exhaustive \texttt{A018190} census through $h=11$; however, automated searches cannot guarantee exhaustive global priority, and feedback from the spectral graph theory and mathematical chemistry communities is warmly welcomed.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
