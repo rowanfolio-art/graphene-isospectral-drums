@@ -28,22 +28,18 @@
 \large Explicit Infinite Families of Simply-Connected Laplacian-Cospectral Benzenoids via Edge-Bisecting Sunada Transplantation and an Exhaustive Census up to Eleven Hexagons}
 
 \author{
-  \textbf{Lu Liu}\thanks{Independent Researcher. Email: \texttt{rowanfolio@gmail.com}. Complete code, data, and independent exact verification certificates are available at \url{https://github.com/rowanfolio-art/graphene-isospectral-drums}.}
+  \textbf{Lu Liu}\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0009-8188-2757}{0009-0009-8188-2757}. Email: \texttt{rowanfolio@gmail.com}. Complete source code, data, and independent exact verification certificates are available at \url{https://github.com/rowanfolio-art/graphene-isospectral-drums}.}
 }
-\date{December 30, 2026}
+\date{January 1, 2027}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Motivated by recent computational investigations of topological polynomial completeness on benzenoid hydrocarbons---notably J{\"a}ntschi (\emph{Mathematics}, 2026, 14(20), 3777), who tested twenty descriptors up to $h=7$ hexagons (333 isomers) and formulated the Composite Polynomial Completeness Conjecture---we combine an exact large-scale molecular census with an algebraic transplantation theorem drawn from spectral geometry.
-
-First, we extend the exact census by more than two orders of magnitude to all $179{,}701$ simply-connected planar benzenoid hydrocarbons with $1 \le h \le 11$ hexagons (OEIS~\texttt{A018190}), supplemented by $84{,}616$ targeted structures for $12 \le h \le 22$. We expose a methodological pitfall in uncurated polyhex enumeration (\texttt{A000228}): starting at $h=10$, four pairs of distinct single-hole polyhexes yield strictly isomorphic carbon skeleton graphs. Among all $179{,}701$ hole-free benzenoids with $h \le 11$, while the Vertex--Szeged polynomial degenerates at $h=6$ and the vertex distance-sum, pair-PI, and adjacency characteristic polynomials degenerate at $h=9$, five spectral/combinatorial invariants---the Laplacian ($L$), signless Laplacian ($Q$), distance ($D$), Harary ($H$), and matching polynomials---as well as the 1-dimensional Weisfeiler--Leman test (\texttt{1-WL}, the expressive ceiling of standard message-passing graph neural networks) exhibit \emph{zero collisions}.
-
-Second, despite this complete empirical absence of Laplacian collisions across over $264{,}000$ molecules, we prove an \emph{edge-bisecting Sunada transplantation theorem} on the hexagonal lattice. By reflecting congruent asymmetric benzenoid base tiles across three $60^\circ$ bond-bisecting mirror axes along dual $\mathrm{GL}(3,\mathbb{F}_2)$ Fano trees, parallel cross-mirror carbon--carbon bonds automatically close into bridging hexagons without vertex sharing. This yields explicit infinite families of non-isomorphic, simply-connected planar benzenoid hydrocarbons (graphene nanoflakes) sharing identical Laplacian and signless Laplacian characteristic polynomials via the exact integer intertwining identity $(T \otimes I_{m_K}) L(G_1) = L(G_2)(T \otimes I_{m_K})$ with $\det(T) = -32$. Minimizing the base tile yields explicit $h=55$ records: $\mathrm{C}_{203}\mathrm{H}_{95}$ ($203$ carbons, $257$ bonds), which simultaneously defeats five descriptors ($L$, $Q$, Vertex--Szeged, Edge-PI, and Diudea $\Theta$), and the balanced closed-shell Kekul{\'e}an pair $\mathrm{C}_{210}\mathrm{H}_{102}$, which additionally shares the exact Kekul{\'e} structure count $K = 31^7 = 27{,}512{,}614{,}111$. All results are certified by an independent zero-floating-point verification suite.
+Motivated by J{\"a}ntschi's recent topological polynomial study on benzenoid hydrocarbons (\emph{Mathematics}, 2026, 14(20), 3777; $h \le 7$, $333$ isomers) and its Composite Polynomial Completeness Conjecture, we combine an exact large-scale molecular census with an algebraic transplantation theorem from spectral geometry. First, we extend exact enumeration and zero-floating-point collision checking to all $179{,}701$ simply-connected planar benzenoids with $1 \le h \le 11$ hexagons (OEIS~\texttt{A018190}), plus $84{,}616$ targeted benzenoids for $12 \le h \le 22$. We identify a hole-isomorphism pitfall in uncurated polyhex enumeration (\texttt{A000228}), where four pairs of distinct single-hole polyhexes at $h=10$ share strictly isomorphic carbon skeletons. Across all $179{,}701$ hole-free benzenoids with $h \le 11$, Vertex--Szeged degenerates at $h=6$ and vertex distance-sum, all-pair PI, and adjacency characteristic polynomials degenerate at $h=9$, whereas the Laplacian ($L$), signless Laplacian ($Q$), distance ($D$), Harary ($H$), matching ($\mu$) polynomials, and 1-dimensional Weisfeiler--Leman (\texttt{1-WL}) refinement exhibit zero collisions. Second, we prove an \emph{edge-bisecting Sunada transplantation theorem} on the hexagonal lattice using three $60^\circ$ bond-bisecting mirrors and dual $\mathrm{GL}(3,\mathbb{F}_2)$ Fano trees, generating explicit infinite families of non-isomorphic, simply-connected planar benzenoids sharing identical $\phi_L$ and $\phi_Q$ via $(T \otimes I_{m_K}) L(G_1) = L(G_2)(T \otimes I_{m_K})$ ($\det T = -32$). Minimal $h=55$ witnesses include $\mathrm{C}_{203}\mathrm{H}_{95}$ (simultaneously defeating $L, Q, Sz_v, \mathrm{PI}_e, \Theta$) and the closed-shell Kekul{\'e}an pair $\mathrm{C}_{210}\mathrm{H}_{102}$ ($K = 31^7 = 27{,}512{,}614{,}111$).
 \end{abstract}
 
-\noindent\textbf{Keywords:} Benzenoid hydrocarbons; Graphene nanoflakes; Laplacian cospectral graphs; Sunada transplantation; Topological polynomials; Weisfeiler--Leman isomorphism test.
+\noindent\textbf{Keywords:} Benzenoid hydrocarbons; Graphene nanoflakes; Laplacian cospectral graphs; Sunada transplantation; Topological polynomials; Weisfeiler--Leman test.
 
 \section{Introduction}
 In 1966, Mark Kac posed the celebrated question, \emph{``Can one hear the shape of a drum?''}~\cite{kac1966drum}, asking whether the spectrum of the Laplacian uniquely determines a planar domain up to isometry. Toshikazu Sunada~\cite{sunada1985riemannian} introduced a finite-group covering framework for constructing isospectral manifolds, which Gordon, Webb, and Wolpert~\cite{gordon1992one} and Buser, Conway, Doyle, and Semmler~\cite{buser1994some} adapted via planar reflection tilings and explicit transplantation matrices to settle Kac's question in the negative. Discrete billiard and lattice analogues of transplantation were further analyzed by Okada and Shudo~\cite{okada2001equivalence}.
@@ -188,7 +184,7 @@ Under the hypotheses of Theorem~\ref{thm:sunada}, $G_1(K)$ and $G_2(K)$ automati
 \begin{enumerate}
   \item[(a)] Identical \textbf{signless Laplacian characteristic polynomials} $\phi_Q(G_1,x) \equiv \phi_Q(G_2,x)$, since every benzenoid graph is bipartite ($S L S = Q$ for $S = \mathrm{diag}(\pm 1)$);
   \item[(b)] Identical algebraic connectivity $\lambda_2$, Laplacian energy $LE(G)$, Kirchhoff resistance-distance index $Kf(G) = n \sum_{j=2}^{n} \lambda_j^{-1}$, and exact spanning-tree count $\tau(G) = n^{-1}\prod_{j=2}^n \lambda_j$;
-  \item[(c)] Identical Diudea $\Theta$ and Edge-PI polynomials whenever the bridge rings have uniform strip lengths across the three colors, and---for balanced even-carbon base tiles where cross-mirror bridges are single-bond pairs separating tiles of odd-free matching parity---identical Kekul{\'e} structure counts $K(G_1) = K(G_2) = K(K)^7$.
+  \item[(c)] Identical Diudea $\Theta$ and Edge-PI polynomials whenever the bridge rings have uniform strip lengths across the three colors, and---for balanced even-carbon base tiles whose cross-mirror bond endpoints on each tile side are monochromatic in the bipartition (as verified for $K_2$ in Section~4.2)---identical Kekul{\'e} structure counts $K(G_1) = K(G_2) = K(K)^7$ (by induction from leaf tiles, selecting any cross-mirror bond unbalances the bipartition of a leaf tile, forcing all cross-mirror bonds to be essential single bonds).
 \end{enumerate}
 \end{corollary}
 
@@ -273,6 +269,20 @@ All claims in this paper are backed by an independent verification script (\text
 
 \paragraph{Limitations and Priority Statement.}
 Our $h=55$ drums are minimal within the $7$-tile $\mathrm{GL}(3,\mathbb{F}_2)$ edge-bisecting family at $L=7$, not proven globally minimal across all benzenoid graphs; smaller non-Sunada Laplacian-cospectral benzenoids could in principle exist for $12 \le h \le 54$. While Sunada transplantation~\cite{sunada1985riemannian}, planar isospectral drums~\cite{gordon1992one,buser1994some}, and discrete transplantation~\cite{okada2001equivalence} are established foundations, our targeted literature search across arXiv, OpenAlex, and mathematical chemistry journals did not locate an explicit prior edge-bisecting benzenoid construction or an exhaustive \texttt{A018190} census through $h=11$; however, automated searches cannot guarantee exhaustive global priority, and feedback from the spectral graph theory and mathematical chemistry communities is warmly welcomed.
+
+\section*{Declarations}
+
+\paragraph{Funding.}
+No funding was received for conducting this study.
+
+\paragraph{Competing Interests.}
+The author has no relevant financial or non-financial interests to disclose.
+
+\paragraph{Data and Code Availability.}
+All source code, minimal counterexample coordinates, census summaries, and the standalone zero-floating-point verification suite (\texttt{verify/run\_full\_audit.py}) are openly archived at \url{https://github.com/rowanfolio-art/graphene-isospectral-drums} under the MIT license.
+
+\paragraph{Use of AI-Assisted Technologies.}
+During the preparation of this work, the author utilized Google Gemini (large language model) to assist with literature cross-referencing, Python script drafting for the computational census and Sunada tile search, and English language polishing. All mathematical theorems, exact matrix intertwining identities, and molecular counterexamples were independently verified via zero-floating-point deterministic algorithms, and the author takes full responsibility for the accuracy and integrity of the entire manuscript.
 
 \bibliographystyle{plain}
 \bibliography{references}
