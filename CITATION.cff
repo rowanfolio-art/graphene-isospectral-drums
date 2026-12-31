@@ -8,6 +8,7 @@ authors:
   - family-names: "Liu"
     given-names: "Lu"
     email: "rowanfolio@gmail.com"
+    orcid: "https://orcid.org/0009-0009-8188-2757"
 repository-code: "https://github.com/rowanfolio-art/graphene-isospectral-drums"
 keywords:
   - benzenoid hydrocarbons
